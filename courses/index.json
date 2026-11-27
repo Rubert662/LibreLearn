@@ -2,7 +2,7 @@
   {
     "id": "spanish-basics",
     "file": "spanish-basics.librelearn.json",
-    "title": "Spanish Foundations",
+    "title": "Spanish",
     "shortTitle": "Spanish",
     "tagline": "Speak real travel & café Spanish with hover glosses, audio & mini-stories.",
     "description": "Learn high-frequency Spanish from day one with hover-to-translate word hints, spoken audio, word-bank sentence building, listening drills, pair matching, and interactive café mini-stories.",
@@ -20,7 +20,7 @@
   {
     "id": "vtaper",
     "file": "vtaper.librelearn.json",
-    "title": "Sculpt the V-Taper",
+    "title": "V-Taper",
     "shortTitle": "V-Taper",
     "tagline": "Wide side delts, flared lats & a tight athletic waist.",
     "description": "Build capped shoulders, flared upper lats, and a braced athletic waist in focused 6–9 minute daily nodes with smart recovery guardrails and adaptive rep scaling.",
@@ -38,8 +38,8 @@
   {
     "id": "abs",
     "file": "abs.librelearn.json",
-    "title": "Get Abs Course",
-    "shortTitle": "Get Abs",
+    "title": "Abs",
+    "shortTitle": "Abs",
     "tagline": "Carve deep core definition, lower abs & rock-solid stability.",
     "description": "Train upper abs, lower abs, obliques, and deep transverse core cleanly with zero neck strain, built-in hold timers, and smart rep adaptation.",
     "topic": "fitness",
@@ -56,7 +56,7 @@
   {
     "id": "python-zero",
     "file": "python-zero.librelearn.json",
-    "title": "Python From Zero",
+    "title": "Python",
     "shortTitle": "Python",
     "tagline": "Predict code output, fix blanks & build mental models fast.",
     "description": "Learn Python interactively without dry 40-minute lectures. Predict outputs, fill syntax blanks, reorder logic steps, and master variables, loops, and functions.",
@@ -74,7 +74,7 @@
   {
     "id": "japanese-kana",
     "file": "japanese-kana.librelearn.json",
-    "title": "Japanese Kana & Phrases",
+    "title": "Japanese",
     "shortTitle": "Japanese",
     "tagline": "Master Hiragana vowels, K-row syllables & polite everyday phrases.",
     "description": "Decode Japanese Hiragana visually with audio pronunciation, hover-to-translate word hints, pair matching, kana word building, listening drills, and a Tokyo konbini checkout mini-story.",
@@ -92,8 +92,8 @@
   {
     "id": "sourdough-espresso",
     "file": "sourdough-espresso.librelearn.json",
-    "title": "Artisan Sourdough & Espresso",
-    "shortTitle": "Bake & Brew",
+    "title": "Sourdough & Espresso",
+    "shortTitle": "Baking & Coffee",
     "tagline": "Feed bubbly starters, nail stretch-and-folds & pull syrupy espresso shots.",
     "description": "Hands-on kitchen & coffee lab nodes combining interactive checklists with timers, troubleshooting quizzes, ratio drills, and step ordering.",
     "topic": "cooking",
