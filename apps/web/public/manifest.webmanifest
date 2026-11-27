@@ -1,0 +1,9 @@
+{
+  "name": "LibreLearn — Open-Source Tactile Learning",
+  "short_name": "LibreLearn",
+  "description": "Free, open-source interactive learning paths for languages, fitness, coding, cooking & more.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1b3b6f"
+}

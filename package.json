@@ -1,0 +1,21 @@
+{
+  "name": "librelearn",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LibreLearn — Open-source Duolingo-style dynamic learning platform (Web, Desktop, and MCP Server)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm --workspace=@openlearn/web run dev",
+    "build": "npm --workspace=@openlearn/schema run build && npm --workspace=@openlearn/mcp-server run build && npm --workspace=@openlearn/web run build",
+    "mcp": "node packages/mcp-server/dist/index.js",
+    "validate:courses": "node packages/schema/dist/cli.js courses",
+    "tauri:dev": "npm --workspace=@openlearn/web run tauri dev",
+    "tauri:build": "npm --workspace=@openlearn/web run tauri build"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

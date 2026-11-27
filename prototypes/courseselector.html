@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pathly — Learn Literally Anything (Course Picker Mockup)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f7;
+      --border: #e5e5e5;
+      --border-dark: #d1d1d1;
+      --ink: #3c3c3c;
+      --muted: #777777;
+      --light-ink: #afafaf;
+
+      --green: #58cc02;
+      --green-dark: #46a302;
+      --green-light: #e7f9d7;
+
+      --blue: #1cb0f6;
+      --blue-dark: #1899d6;
+      --blue-light: #ddf4ff;
+
+      --orange: #ff9600;
+      --orange-dark: #d97706;
+      --orange-light: #fff3d6;
+
+      --rose: #ff4b6e;
+      --rose-dark: #d92b4e;
+      --rose-light: #ffe3e9;
+
+      --purple: #ce82ff;
+      --purple-dark: #a55eea;
+      --purple-light: #f4e6ff;
+
+      --teal: #00cd9c;
+      --teal-dark: #00a37c;
+      --teal-light: #d9faf1;
+
+      --gold: #ffc800;
+      --gold-dark: #e5a400;
+
+      --font: 'Nunito', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    button, input, select {
+      font-family: var(--font);
+    }
+
+    /* ================= TACTILE 3D BUTTONS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 11px 18px;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.08s ease, filter 0.12s ease;
+    }
+    .btn:active { transform: translateY(2px); }
+
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+      border-bottom: 4px solid var(--green-dark);
+    }
+    .btn-green:hover { filter: brightness(1.04); }
+    .btn-green:active { border-bottom-width: 2px; }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+      border-bottom: 4px solid var(--blue-dark);
+    }
+    .btn-blue:active { border-bottom-width: 2px; }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border: 2px solid var(--border);
+      border-bottom: 4px solid var(--border-dark);
+    }
+    .btn-outline:hover { background: var(--surface); }
+    .btn-outline:active { border-bottom-width: 2px; }
+
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 12.5px;
+      border-radius: 12px;
+    }
+
+    .btn-block { width: 100%; }
+
+    /* ================= APP SHELL ================= */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 232px minmax(0, 1fr);
+      max-width: 1380px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    /* Left Sidebar */
+    .left-nav {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      border-right: 2px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 10px 22px;
+    }
+
+    .brand-name {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -0.6px;
+      color: var(--green);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 12px 15px;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      background: transparent;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      cursor: pointer;
+      text-align: left;
+    }
+    .nav-item:hover { background: var(--surface); color: var(--ink); }
+    .nav-item.active {
+      background: var(--blue-light);
+      border-color: #84d8ff;
+      color: var(--blue-dark);
+    }
+
+    .sidebar-enrolled-box {
+      margin-top: auto;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    /* Main Content Area */
+    .main-area {
+      padding: 26px 32px 96px;
+      min-width: 0;
+    }
+
+    /* Hero Banner */
+    .explore-hero {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.4px;
+      line-height: 1.15;
+    }
+
+    .hero-sub {
+      margin: 0 0 16px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--muted);
+      max-width: 540px;
+      line-height: 1.45;
+    }
+
+    /* Search Input */
+    .search-bar-wrap {
+      position: relative;
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 44px 13px 44px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      border-bottom: 4px solid var(--border-dark);
+      background: #fff;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .search-input:focus {
+      border-color: var(--blue);
+      border-bottom-color: var(--blue-dark);
+    }
+    .search-input::placeholder { color: var(--light-ink); }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: var(--border);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+      display: none;
+      place-items: center;
+    }
+    .search-clear.visible { display: grid; }
+
+    .hero-mascots {
+      display: flex;
+      align-items: flex-end;
+      gap: -10px;
+      flex-shrink: 0;
+    }
+
+    /* Active Paths Strip */
+    .active-paths-bar {
+      margin-bottom: 24px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .active-chips-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .active-chips-row::-webkit-scrollbar { display: none; }
+
+    .active-path-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      border-bottom: 4px solid var(--border-dark);
+      background: #fff;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.08s ease;
+    }
+    .active-path-pill:hover { background: var(--surface); }
+    .active-path-pill:active { transform: translateY(2px); border-bottom-width: 2px; }
+
+    /* Topic Category Chips (Horizontal Scroll) */
+    .topic-rail {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .topic-rail::-webkit-scrollbar { display: none; }
+
+    .topic-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: 15px;
+      border: 2px solid var(--border);
+      border-bottom: 4px solid var(--border-dark);
+      background: #fff;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+    .topic-chip:hover { background: var(--surface); }
+    .topic-chip:active { transform: translateY(2px); border-bottom-width: 2px; }
+    .topic-chip.active {
+      background: var(--blue-light);
+      border-color: var(--blue);
+      border-bottom-color: var(--blue-dark);
+      color: var(--blue-dark);
+    }
+
+    .chip-count {
+      background: rgba(0,0,0,0.07);
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 900;
+    }
+    .topic-chip.active .chip-count {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    /* Secondary Filter & Sort Bar */
+    .subfilter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-radius: 16px;
+      border: 2px solid var(--border);
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .mini-pill {
+      padding: 6px 12px;
+      border-radius: 11px;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mini-pill:hover { color: var(--ink); }
+    .mini-pill.active {
+      background: var(--green-light);
+      border-color: var(--green);
+      color: var(--green-dark);
+    }
+
+    .sort-select {
+      padding: 7px 12px;
+      border-radius: 11px;
+      border: 2px solid var(--border);
+      border-bottom: 3px solid var(--border-dark);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* Quick Curated Collections Shelf */
+    .collections-shelf {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .collection-banner {
+      border-radius: 18px;
+      padding: 15px 16px;
+      border: 2px solid transparent;
+      border-bottom-width: 4px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.1s ease;
+    }
+    .collection-banner:hover { transform: translateY(-2px); }
+    .collection-banner:active { transform: translateY(1px); }
+
+    /* Course Cards Grid */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+
+    .course-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-bottom: 5px solid var(--border-dark);
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.14s ease;
+      position: relative;
+    }
+
+    .course-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--card-accent, var(--blue));
+    }
+
+    .course-card.enrolled {
+      border-color: var(--green);
+      border-bottom-color: var(--green-dark);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .course-icon-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      flex-shrink: 0;
+      border-bottom: 3px solid rgba(0,0,0,0.14);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .badge-enrolled {
+      background: var(--green-light);
+      color: var(--green-dark);
+    }
+
+    .badge-niche {
+      background: var(--orange-light);
+      color: var(--orange-dark);
+    }
+
+    .course-title {
+      margin: 2px 0 0;
+      font-size: 18.5px;
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .course-desc {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .course-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .tag-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+
+    .card-footer-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      margin-top: 4px;
+      border-top: 2px solid var(--surface);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .mini-cta {
+      font-weight: 900;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* Request Custom Topic Box */
+    .request-banner {
+      background: var(--surface);
+      border: 2px dashed var(--border-dark);
+      border-radius: 22px;
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .request-form {
+      display: flex;
+      gap: 8px;
+      flex: 1;
+      min-width: 260px;
+      max-width: 440px;
+    }
+
+    .request-input {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      outline: none;
+    }
+    .request-input:focus { border-color: var(--blue); }
+
+    /* ================= PREVIEW MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.52);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-dialog {
+      background: #fff;
+      border-radius: 26px;
+      border: 2px solid var(--border);
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 44px rgba(0,0,0,0.2);
+      animation: popIn 0.16s ease-out;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-roadmap {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin: 16px 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .roadmap-step {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .roadmap-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      color: #fff;
+      flex-shrink: 0;
+      border-bottom: 2px solid rgba(0,0,0,0.2);
+    }
+
+    /* Mobile Bottom Bar */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 2px solid var(--border);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 40;
+    }
+
+    .mob-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      background: transparent;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .mob-btn.active {
+      background: var(--blue-light);
+      border-color: #84d8ff;
+      color: var(--blue-dark);
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--ink);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 14px;
+      z-index: 200;
+      transition: transform 0.22s ease;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 980px) {
+      .collections-shelf { grid-template-columns: 1fr; }
+      .hero-mascots { display: none; }
+    }
+
+    @media (max-width: 820px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .left-nav { display: none; }
+      .mobile-bottom-nav { display: grid; }
+      .main-area { padding: 16px 14px 96px; }
+      .explore-hero { padding: 18px; }
+      .hero-title { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast"></div>
+
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="left-nav">
+      <div class="brand">
+        <div id="brandPipLogo"></div>
+        <span class="brand-name">Pathly</span>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" onclick="showToast('Viewing Explore Catalog!')">
+          <span style="font-size:20px;">🧭</span><span>Explore</span>
+        </button>
+        <button class="nav-item" onclick="toggleMyPathsOnly()">
+          <span style="font-size:20px;">🗺️</span><span>My Paths</span>
+        </button>
+        <button class="nav-item" onclick="showToast('Daily limit: 1–2 nodes/path keeps learning sticky!')">
+          <span style="font-size:20px;">🔥</span><span>Streaks</span>
+        </button>
+        <button class="nav-item" onclick="showToast('Profile & Settings mockup')">
+          <span style="font-size:20px;">👤</span><span>Profile</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-enrolled-box">
+        <div style="font-size:12px; font-weight:900; text-transform:uppercase; color:var(--muted); margin-bottom:4px;">Active Focus</div>
+        <div style="font-size:16px; font-weight:900;" id="sidebarEnrolledCount">0 / 3 ideal paths</div>
+        <div style="font-size:12.5px; font-weight:700; color:var(--muted); margin-top:4px; line-height:1.35;">
+          Pick 1–3 topics at once so you finish nodes every day without overwhelm.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Explore Canvas -->
+    <main class="main-area">
+      <!-- Hero + Instant Search -->
+      <section class="explore-hero">
+        <div style="flex:1;">
+          <h1 class="hero-title">What do you want to master next?</h1>
+          <p class="hero-sub">
+            From <strong>Artisan Sourdough</strong> to <strong>Sculpting a V-Taper</strong> to <strong>Python</strong> — bite-sized 6–9 min daily nodes with interactive feedback.
+          </p>
+          <div class="search-bar-wrap">
+            <span class="search-icon">🔍</span>
+            <input id="searchInput" class="search-input" type="text" placeholder="Try 'sourdough', 'espresso', 'abs', 'chess', 'python'..." oninput="onSearchInput(this.value)" />
+            <button id="searchClearBtn" class="search-clear" onclick="clearSearch()" aria-label="Clear search">✕</button>
+          </div>
+        </div>
+        <div class="hero-mascots" id="heroMascots"></div>
+      </section>
+
+      <!-- Active Enrolled Paths Dock -->
+      <section class="active-paths-bar" id="activePathsSection"></section>
+
+      <!-- Topic Category Rail -->
+      <section>
+        <div class="topic-rail" id="topicRail"></div>
+      </section>
+
+      <!-- Sub-Filters (Difficulty / Pace / Sort) -->
+      <section class="subfilter-bar">
+        <div class="filter-pills" id="subFilterPills"></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:12px; font-weight:900; text-transform:uppercase; color:var(--muted);">Sort:</span>
+          <select id="sortSelect" class="sort-select" onchange="onSortChange(this.value)">
+            <option value="popular">🔥 Most Popular</option>
+            <option value="quick">⚡ Quickest Daily Nodes</option>
+            <option value="beginner">🌱 Beginner Friendly</option>
+            <option value="niche">✨ Hyper-Specific Niches</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Featured Quick Collections (hidden during search) -->
+      <section class="collections-shelf" id="collectionsShelf"></section>
+
+      <!-- Results Count + Grid -->
+      <div class="section-head">
+        <h2 class="section-title" id="resultsHeading">All Courses</h2>
+        <button class="mini-pill" id="resetFiltersBtn" style="display:none;" onclick="resetAllFilters()">Reset Filters ✕</button>
+      </div>
+
+      <section class="courses-grid" id="coursesGrid"></section>
+
+      <!-- Request Any Specific Topic -->
+      <section class="request-banner">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div id="requestMascot"></div>
+          <div>
+            <div style="font-size:17px; font-weight:900;">Want a super-specific mini-course?</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--muted);">e.g. "Matcha Whisking", "Handstands", "Origami Cranes", "Vim Shortcuts"</div>
+          </div>
+        </div>
+        <form class="request-form" onsubmit="submitTopicRequest(event)">
+          <input id="requestInput" class="request-input" type="text" placeholder="Type any topic you want..." required />
+          <button type="submit" class="btn btn-green btn-sm">Request</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-bottom-nav">
+    <button class="mob-btn active" onclick="resetAllFilters()"><span style="font-size:19px;">🧭</span><span>Explore</span></button>
+    <button class="mob-btn" onclick="toggleMyPathsOnly()"><span style="font-size:19px;">🗺️</span><span>My Paths</span></button>
+    <button class="mob-btn" onclick="showToast('1–2 nodes/day = unstoppable streaks!')"><span style="font-size:19px;">🔥</span><span>Streaks</span></button>
+    <button class="mob-btn" onclick="showToast('Profile mockup')"><span style="font-size:19px;">👤</span><span>Profile</span></button>
+  </nav>
+
+  <!-- Course Preview Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-dialog" id="modalDialog"></div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. COHESIVE VECTOR MASCOT RENDERER (Compact version of our SVG crew)
+       ===================================================================== */
+    function buildFace(cx, cy, spread, glowing = false) {
+      const lx = cx - spread, rx = cx + spread, my = cy + 10;
+      const col = glowing ? '#5ce1e6' : '#262626';
+      return `
+        <ellipse cx="${lx - 6}" cy="${cy + 5}" rx="4.5" ry="2.8" fill="#ff7675" opacity="0.42"/>
+        <ellipse cx="${rx + 6}" cy="${cy + 5}" rx="4.5" ry="2.8" fill="#ff7675" opacity="0.42"/>
+        <circle cx="${lx}" cy="${cy}" r="5" fill="${col}"/><circle cx="${lx - 1.6}" cy="${cy - 1.6}" r="1.8" fill="#fff"/>
+        <circle cx="${rx}" cy="${cy}" r="5" fill="${col}"/><circle cx="${rx - 1.6}" cy="${cy - 1.6}" r="1.8" fill="#fff"/>
+        <path d="M${cx - 6.5} ${my - 1} Q${cx} ${my + 6.5} ${cx + 6.5} ${my - 1}" fill="none" stroke="${col}" stroke-width="3.3" stroke-linecap="round"/>
+      `;
+    }
+
+    function getTopicMascot(type, size = 64) {
+      if (type === 'fitness') {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="60" cy="110" rx="30" ry="5" fill="#000" opacity="0.1"/>
+          <path d="M38 44 C38 14, 82 14, 82 44" stroke="#1899d6" stroke-width="13" stroke-linecap="round"/>
+          <path d="M40 42 C40 18, 80 18, 80 42" stroke="#1cb0f6" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M25 65 C25 43, 38 35, 60 35 C82 35, 95 43, 95 65 C95 88, 84 100, 60 100 C36 100, 25 88, 25 65 Z" fill="#1899d6"/>
+          <path d="M25 62 C25 42, 38 35, 60 35 C82 35, 95 42, 95 62 C95 83, 84 94, 60 94 C36 94, 25 83, 25 62 Z" fill="#1cb0f6"/>
+          <path d="M28 52 Q60 44 92 52 L93 60 Q60 52 27 60 Z" fill="#fff"/>
+          <path d="M28 55.5 Q60 47.5 92 55.5" stroke="#ffc800" stroke-width="3"/>
+          ${buildFace(60, 69, 13)}
+        </svg>`;
+      }
+      if (type === 'cooking') {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="60" cy="110" rx="28" ry="5" fill="#000" opacity="0.1"/>
+          <path d="M60 28 C44 28, 37 46, 30 63 C23 81, 34 102, 60 102 C86 102, 97 81, 90 63 C83 46, 76 28, 60 28 Z" fill="#3d8c14"/>
+          <path d="M60 32 C47 32, 40 48, 34 64 C28 80, 38 97, 60 97 C82 97, 92 80, 86 64 C80 48, 73 32, 60 32 Z" fill="#82d616"/>
+          <path d="M60 37 C50 37, 44 51, 39 65 C34 78, 43 92, 60 92 C77 92, 86 78, 81 65 C76 51, 70 37, 60 37 Z" fill="#b8f261"/>
+          <circle cx="60" cy="80" r="10.5" fill="#9b5f2a"/><ellipse cx="56.5" cy="76.5" rx="3" ry="1.6" transform="rotate(-30 56.5 76.5)" fill="#fff" opacity="0.35"/>
+          <circle cx="49" cy="20" r="8" fill="#fff" stroke="#d8d8d8" stroke-width="2"/><circle cx="60" cy="16" r="9.5" fill="#fff" stroke="#d8d8d8" stroke-width="2"/><circle cx="71" cy="20" r="8" fill="#fff" stroke="#d8d8d8" stroke-width="2"/>
+          <rect x="46" y="21" width="28" height="12" rx="4" fill="#fff" stroke="#d8d8d8" stroke-width="2"/>
+          <line x1="47" y1="29" x2="73" y2="29" stroke="#ff4b6e" stroke-width="2.5"/>
+          ${buildFace(60, 55, 10.5)}
+        </svg>`;
+      }
+      if (type === 'coding') {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="60" cy="110" rx="28" ry="5" fill="#000" opacity="0.1"/>
+          <line x1="60" y1="30" x2="60" y2="16" stroke="#a55eea" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="60" cy="14" r="6" fill="#ffc800" stroke="#e5a400" stroke-width="2"/>
+          <rect x="23" y="31" width="74" height="69" rx="24" fill="#a55eea"/>
+          <rect x="23" y="28" width="74" height="65" rx="24" fill="#ce82ff"/>
+          <rect x="31" y="42" width="58" height="42" rx="14" fill="#1e293b"/>
+          ${buildFace(60, 60, 12, true)}
+        </svg>`;
+      }
+      if (type === 'music') {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="60" cy="110" rx="28" ry="5" fill="#000" opacity="0.1"/>
+          <path d="M22 60 C22 18, 98 18, 98 60" stroke="#2b2b2b" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="60" cy="68" r="33" fill="#d97706"/>
+          <circle cx="60" cy="65" r="32" fill="#ff9600"/>
+          <rect x="14" y="51" width="15" height="28" rx="7.5" fill="#1cb0f6" stroke="#1899d6" stroke-width="2.5"/>
+          <rect x="91" y="51" width="15" height="28" rx="7.5" fill="#1cb0f6" stroke="#1899d6" stroke-width="2.5"/>
+          ${buildFace(60, 64, 12)}
+        </svg>`;
+      }
+      if (type === 'science') {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="60" cy="110" rx="28" ry="5" fill="#000" opacity="0.1"/>
+          <circle cx="53" cy="15" r="4.5" fill="#ff4b6e"/><circle cx="67" cy="10" r="3" fill="#ffc800"/>
+          <path d="M48 27 L48 44 L28 77 C21 89, 29 103, 44 103 L76 103 C91 103, 99 89, 92 77 L72 44 L72 27 Z" fill="#e6f4fa" stroke="#b8dce8" stroke-width="3.5"/>
+          <path d="M36 62 Q48 57 60 62 Q72 67 84 62 L89 74 C94 84, 88 94, 76 94 L44 94 C32 94, 26 84, 31 74 Z" fill="#ff4b6e"/>
+          <rect x="43" y="23" width="34" height="7" rx="3.5" fill="#fff" stroke="#b8dce8" stroke-width="2.8"/>
+          ${buildFace(60, 76, 11.5)}
+        </svg>`;
+      }
+      // Default: Pip (General Learning Book Buddy)
+      return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="60" cy="110" rx="28" ry="5" fill="#000" opacity="0.1"/>
+        <path d="M68 28 L68 12 Q68 9 72 10 L82 14 L77 20 L83 25 L68 30 Z" fill="#ffc800" stroke="#e5a400" stroke-width="2"/>
+        <rect x="26" y="24" width="68" height="77" rx="16" fill="#46a302"/>
+        <rect x="33" y="28" width="60" height="69" rx="12" fill="#fff8e1"/>
+        <rect x="24" y="22" width="63" height="72" rx="15" fill="#58cc02"/>
+        <rect x="24" y="22" width="13" height="72" rx="12" fill="#46a302" opacity="0.35"/>
+        <rect x="42" y="28" width="16" height="5" rx="2.5" fill="#fff" opacity="0.35"/>
+        ${buildFace(58, 59, 11)}
+      </svg>`;
+    }
+
+    /* =====================================================================
+       2. TOPICS & 24 EVERYTHING-LEARN COURSES
+       ===================================================================== */
+    const TOPICS = [
+      { id: 'all',     label: 'All Topics',      ico: '✨', color: '#1cb0f6', dark: '#1899d6', light: '#ddf4ff', mascot: 'general' },
+      { id: 'cooking', label: 'Cooking & Food',  ico: '🍳', color: '#58cc02', dark: '#46a302', light: '#e7f9d7', mascot: 'cooking' },
+      { id: 'fitness', label: 'Fitness & Body',  ico: '💪', color: '#1cb0f6', dark: '#1899d6', light: '#ddf4ff', mascot: 'fitness' },
+      { id: 'coding',  label: 'Coding & Tech',   ico: '💻', color: '#ce82ff', dark: '#a55eea', light: '#f4e6ff', mascot: 'coding' },
+      { id: 'music',   label: 'Music & Audio',   ico: '🎵', color: '#ff9600', dark: '#d97706', light: '#fff3d6', mascot: 'music' },
+      { id: 'science', label: 'Science & Mind',  ico: '🧪', color: '#ff4b6e', dark: '#d92b4e', light: '#ffe3e9', mascot: 'science' },
+      { id: 'life',    label: 'Money & Life',    ico: '💰', color: '#00cd9c', dark: '#00a37c', light: '#d9faf1', mascot: 'general' },
+      { id: 'art',     label: 'Art & Hobbies',   ico: '🎨', color: '#ff9600', dark: '#d97706', light: '#fff3d6', mascot: 'general' }
+    ];
+
+    const COURSES = [
+      // COOKING & FOOD
+      {
+        id: 'knife-skills', topic: 'cooking', icon: '🔪', title: 'Knife Skills & Pan Mastery',
+        desc: 'Dice onions without tears, control pan heat, and sear crisp golden crusts every time.',
+        level: 'Beginner', minPerNode: 6, nodes: 14, popularity: 96, niche: false,
+        tags: ['Kitchen Core', 'Daily Practice'],
+        roadmap: ['Pinch Grip & Rocking Chop', 'Heat Control & Pan Searing', 'Pan Sauces & Flavor Balance', 'Boss: 15-Min Bistro Dinner']
+      },
+      {
+        id: 'sourdough', topic: 'cooking', icon: '🥖', title: 'Artisan Sourdough From Scratch',
+        desc: 'Feed a bubbly starter, nail stretch-and-folds, and bake crackly bakery-level boules.',
+        level: 'Intermediate', minPerNode: 8, nodes: 12, popularity: 92, niche: true,
+        tags: ['Specific Skill', 'Baking'],
+        roadmap: ['Alive Starter Feeding', 'Hydration & Stretch-Folds', 'Shaping Tension & Scoring', 'Boss: Blistered Ear Loaf']
+      },
+      {
+        id: 'espresso', topic: 'cooking', icon: '☕', title: 'Home Barista & Espresso Dial-In',
+        desc: 'Fix sour/bitter shots, dial in grind ratios, and pour silky microfoam latte art.',
+        level: 'Beginner', minPerNode: 5, nodes: 10, popularity: 89, niche: true,
+        tags: ['Specific Skill', '5 min/day'],
+        roadmap: ['1:2 Ratio & Grind Size', 'Tasting Sour vs Bitter', 'Silky Milk Texture', 'Boss: Pour a Clean Heart']
+      },
+      {
+        id: 'protein-meals', topic: 'cooking', icon: '🥗', title: '15-Min High-Protein Cooking',
+        desc: 'Flavor-packed sauces, crispy tofu/chicken hacks & meal-prep shortcuts that never taste bland.',
+        level: 'Beginner', minPerNode: 6, nodes: 15, popularity: 91, niche: false,
+        tags: ['Nutrition', 'Fast Meals'],
+        roadmap: ['The 3-Minute Flavor Marinade', 'Crispy Sheet-Pan Method', 'High-Protein Sauce Formulas', 'Boss: 4-Day Prep in 30m']
+      },
+
+      // FITNESS & BODY
+      {
+        id: 'vtaper', topic: 'fitness', icon: '🔺', title: 'Sculpt the V-Taper',
+        desc: 'Wide side delts, flared upper lats & a tight athletic waist in focused daily nodes.',
+        level: 'Beginner', minPerNode: 7, nodes: 15, popularity: 98, niche: true,
+        tags: ['Body Target', 'Under 3/day'],
+        roadmap: ['Side Delt Caps & Posture', 'Lat Flare Mechanics', 'Waist Bracing & Hollows', 'Boss: Dorito Back Gauntlet']
+      },
+      {
+        id: 'abs', topic: 'fitness', icon: '🍫', title: 'Get Abs Course',
+        desc: 'Train upper, lower & deep core muscles cleanly with zero neck strain or sloppy crunches.',
+        level: 'Beginner', minPerNode: 6, nodes: 15, popularity: 99, niche: false,
+        tags: ['Body Target', 'Home Friendly'],
+        roadmap: ['Pelvic Tilt & Lower Abs', 'Slow-Mo Oblique Sculpt', 'V-Up Progression', 'Boss: Iron Six-Pack']
+      },
+      {
+        id: 'glutes', topic: 'fitness', icon: '🍑', title: 'Build a Bigger Butt',
+        desc: 'Grow, lift & shape rounder glutes with couch hip thrusts, split squats & upper-shelf moves.',
+        level: 'Beginner', minPerNode: 7, nodes: 15, popularity: 97, niche: true,
+        tags: ['Body Target', 'Glute Focus'],
+        roadmap: ['Glute Bridge Squeeze', 'Couch Hip Thrust Mastery', 'Kas Bridges & Split Squats', 'Boss: Peach Crown']
+      },
+      {
+        id: 'arms', topic: 'fitness', icon: '💪', title: 'Sleeve-Buster Arms',
+        desc: 'Pack size onto horseshoe triceps, bicep peaks & grip strength with bodyweight or dumbbells.',
+        level: 'Beginner', minPerNode: 7, nodes: 12, popularity: 90, niche: true,
+        tags: ['Body Target', 'Strength'],
+        roadmap: ['Tricep Horseshoe Base', 'Bicep Peak & 21s Pump', '4-Sec Slow Negatives', 'Boss: Arm Gauntlet']
+      },
+      {
+        id: 'tech-neck', topic: 'fitness', icon: '🧘', title: 'Fix Tech-Neck & Desk Posture',
+        desc: 'Undo hunched shoulders, tight hips & stiff upper backs in 5-minute daily mobility nodes.',
+        level: 'Beginner', minPerNode: 5, nodes: 10, popularity: 87, niche: true,
+        tags: ['5 min/day', 'Mobility'],
+        roadmap: ['Chin Tucks & Neck Release', 'Thoracic Open-Books', 'Hip Flexor Unlock', 'Boss: Tall Athlete Reset']
+      },
+
+      // CODING & TECH
+      {
+        id: 'python-zero', topic: 'coding', icon: '🐍', title: 'Python From Zero',
+        desc: 'Skip dry lectures—write real tiny scripts, automate boring tasks & understand logic visually.',
+        level: 'Beginner', minPerNode: 7, nodes: 18, popularity: 96, niche: false,
+        tags: ['Coding Core', 'Interactive'],
+        roadmap: ['Variables & Decisions', 'Loops & Lists That Click', 'Mini API & File Scripts', 'Boss: Build a CLI Tool']
+      },
+      {
+        id: 'web-ui', topic: 'coding', icon: '🎨', title: 'Build Interactive Web Apps',
+        desc: 'HTML, crisp CSS layouts & clean JavaScript so you can ship real apps from scratch.',
+        level: 'Beginner', minPerNode: 8, nodes: 16, popularity: 93, niche: false,
+        tags: ['Frontend', 'Project Based'],
+        roadmap: ['Flexbox & Grid Intuition', 'DOM Events & State', 'LocalStorage & Animations', 'Boss: Ship a Live Micro-App']
+      },
+      {
+        id: 'git-terminal', topic: 'coding', icon: '⌨️', title: 'Git & Terminal Confidence',
+        desc: 'Master branches, rebasing, undoing mistakes & fast command-line tricks without panic.',
+        level: 'Intermediate', minPerNode: 5, nodes: 10, popularity: 84, niche: true,
+        tags: ['Specific Skill', '5 min/day'],
+        roadmap: ['Terminal Speed Shortcuts', 'Commits, Branches & Diffs', 'Fixing Merge Conflicts', 'Boss: Rescue a Broken Repo']
+      },
+      {
+        id: 'sql-data', topic: 'coding', icon: '📊', title: 'SQL & Data Detective',
+        desc: 'Solve bite-sized mysteries by querying real tables with JOINs, GROUP BY & window tricks.',
+        level: 'Beginner', minPerNode: 6, nodes: 14, popularity: 86, niche: true,
+        tags: ['Data', 'Puzzle Style'],
+        roadmap: ['SELECT & Filtering', 'GROUP BY Insights', 'Multi-Table JOINs', 'Boss: Solve the Sales Mystery']
+      },
+
+      // MUSIC & AUDIO
+      {
+        id: 'piano-ear', topic: 'music', icon: '🎹', title: 'Play Piano By Ear & Chords',
+        desc: 'Play 100+ real songs fast using chord patterns and rhythm—no endless sight-reading drills.',
+        level: 'Beginner', minPerNode: 6, nodes: 15, popularity: 94, niche: false,
+        tags: ['Play Real Songs', 'Ear Training'],
+        roadmap: ['Major & Minor Shapes', 'The 4-Chord Pop Engine', 'Left-Hand Groove Patterns', 'Boss: Improvise a Full Song']
+      },
+      {
+        id: 'guitar-chords', topic: 'music', icon: '🎸', title: 'Guitar: Open to Barre Chords',
+        desc: 'Clean finger transitions, tight strumming feel & finally conquering the dreaded F chord.',
+        level: 'Beginner', minPerNode: 7, nodes: 14, popularity: 88, niche: false,
+        tags: ['Daily Practice', 'Muscle Memory'],
+        roadmap: ['Zero-Buzz Open Chords', 'Strumming Pocket & Mute', 'Thumb Leverage for Barre', 'Boss: Smooth 3-Song Medley']
+      },
+      {
+        id: 'beatmaking', topic: 'music', icon: '🥁', title: 'Beatmaking & Groove Theory',
+        desc: 'Program head-nodding drums, swing timing, 808 bounce & lush lo-fi chord voicings.',
+        level: 'Intermediate', minPerNode: 7, nodes: 12, popularity: 85, niche: true,
+        tags: ['Specific Skill', 'Production'],
+        roadmap: ['Kick-Snare Pocket', 'Hi-Hat Swing & Ghost Notes', '7th Chords & Sampling', 'Boss: Finish a 16-Bar Beat']
+      },
+
+      // SCIENCE & MIND
+      {
+        id: 'space-physics', topic: 'science', icon: '🪐', title: 'How Space & Black Holes Work',
+        desc: 'Grasp relativity, wormholes, exoplanets & cosmic scale with visual intuition—zero dry math.',
+        level: 'Beginner', minPerNode: 5, nodes: 12, popularity: 92, niche: false,
+        tags: ['5 min/day', 'Mind-Bending'],
+        roadmap: ['Why Time Slows Down', 'Inside an Event Horizon', 'How Stars Forge Gold', 'Boss: Cosmic Intuition Quiz']
+      },
+      {
+        id: 'memory-palace', topic: 'science', icon: '🧠', title: 'Memory Palace & Fast Recall',
+        desc: 'Never blank on names, speeches, or study notes using ancient visual memory loci tricks.',
+        level: 'Beginner', minPerNode: 5, nodes: 10, popularity: 95, niche: true,
+        tags: ['Specific Skill', '5 min/day'],
+        roadmap: ['Link & Vivid Peg System', 'Build Your Room Palace', 'Remember Every Name', 'Boss: Recall 20 Items Cold']
+      },
+      {
+        id: 'psych-biases', topic: 'science', icon: '🪞', title: 'Everyday Psychology & Biases',
+        desc: 'Spot mental shortcuts, persuasion triggers & cognitive traps in daily decisions.',
+        level: 'Beginner', minPerNode: 6, nodes: 14, popularity: 89, niche: false,
+        tags: ['Critical Thinking', 'Real Life'],
+        roadmap: ['Anchoring & Framing', 'Sunk Cost & Habit Loops', 'Reading Social Dynamics', 'Boss: Bias Spotter Challenge']
+      },
+
+      // MONEY & LIFE
+      {
+        id: 'finance-101', topic: 'life', icon: '📈', title: 'Personal Finance & Investing',
+        desc: 'Index funds, compounding, tax-smart accounts & effortless budgets explained like a friend.',
+        level: 'Beginner', minPerNode: 6, nodes: 12, popularity: 94, niche: false,
+        tags: ['Life Essential', 'No Jargon'],
+        roadmap: ['Automate Your Cashflow', 'Index Funds & Fees', 'Compounding & Tax Buckets', 'Boss: Build Your Money Plan']
+      },
+      {
+        id: 'negotiation', topic: 'life', icon: '🤝', title: 'Negotiation & Confident Speaking',
+        desc: 'Tactical empathy, handling awkward silence & scripts for raises, rent, and tough talks.',
+        level: 'Intermediate', minPerNode: 6, nodes: 10, popularity: 90, niche: true,
+        tags: ['Specific Skill', 'Roleplay'],
+        roadmap: ['Mirroring & Labeling', 'Framing Value Calmly', 'Counter-Offer Scenarios', 'Boss: Live Raise Simulation']
+      },
+
+      // ART & HOBBIES
+      {
+        id: 'daily-sketch', topic: 'art', icon: '✏️', title: 'Sketch Anything (Daily Doodles)',
+        desc: 'Break complex objects into simple boxes, cylinders & crisp shadow shapes—zero talent needed.',
+        level: 'Beginner', minPerNode: 5, nodes: 14, popularity: 91, niche: false,
+        tags: ['5 min/day', 'Creative'],
+        roadmap: ['Confident Line & Shapes', '2-Point Box Perspective', '3-Value Light & Shadow', 'Boss: Sketch Your Desk Live']
+      },
+      {
+        id: 'phone-photo', topic: 'art', icon: '📸', title: 'Phone Photography & Lighting',
+        desc: 'Turn everyday phone snapshots into cinema with framing rules, window light & quick edits.',
+        level: 'Beginner', minPerNode: 5, nodes: 10, popularity: 88, niche: true,
+        tags: ['Specific Skill', '5 min/day'],
+        roadmap: ['Golden Hour & Shadows', 'Leading Lines & Angles', 'Clean Color Grading', 'Boss: 3-Shot Mini Story']
+      },
+      {
+        id: 'chess-traps', topic: 'art', icon: '♟️', title: 'Chess Tactics & Opening Traps',
+        desc: 'Spot forks, pins & sneaky checkmate patterns in 60 seconds to climb past 1200 ELO.',
+        level: 'Deep Dive', minPerNode: 6, nodes: 16, popularity: 93, niche: true,
+        tags: ['Specific Skill', 'Puzzles'],
+        roadmap: ['Opening Control Rules', 'Forks, Pins & Skewers', 'Endgame King Activity', 'Boss: 5-Puzzle Blitz Gauntlet']
+      }
+    ];
+
+    /* =====================================================================
+       3. STATE (Search, Topic, Filters, Enrolled Paths in localStorage)
+       ===================================================================== */
+    const STORAGE_KEY = 'pathly_mockup_enrolled_v1';
+
+    let state = {
+      topic: 'all',
+      search: '',
+      level: 'all',    // 'all' | 'Beginner' | 'Intermediate' | 'Deep Dive'
+      maxMin: 0,       // 0 = any, 5 = <=5min
+      nicheOnly: false,
+      myPathsOnly: false,
+      sort: 'popular',
+      enrolled: loadEnrolled()
+    };
+
+    function loadEnrolled() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return ['vtaper', 'sourdough']; // nice starter demo paths
+    }
+
+    function saveEnrolled() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.enrolled)); } catch (e) {}
+    }
+
+    function getTopicObj(id) {
+      return TOPICS.find(t => t.id === id) || TOPICS[0];
+    }
+
+    /* =====================================================================
+       4. FILTERING & SORTING ENGINE
+       ===================================================================== */
+    function getFilteredCourses() {
+      let list = [...COURSES];
+
+      if (state.myPathsOnly) {
+        list = list.filter(c => state.enrolled.includes(c.id));
+      }
+
+      if (state.topic !== 'all') {
+        list = list.filter(c => c.topic === state.topic);
+      }
+
+      if (state.level !== 'all') {
+        list = list.filter(c => c.level === state.level);
+      }
+
+      if (state.maxMin > 0) {
+        list = list.filter(c => c.minPerNode <= state.maxMin);
+      }
+
+      if (state.nicheOnly) {
+        list = list.filter(c => c.niche);
+      }
+
+      if (state.search.trim()) {
+        const q = state.search.trim().toLowerCase();
+        list = list.filter(c =>
+          c.title.toLowerCase().includes(q) ||
+          c.desc.toLowerCase().includes(q) ||
+          c.tags.some(t => t.toLowerCase().includes(q)) ||
+          getTopicObj(c.topic).label.toLowerCase().includes(q)
+        );
+      }
+
+      // Sorting
+      if (state.sort === 'popular') {
+        list.sort((a, b) => b.popularity - a.popularity);
+      } else if (state.sort === 'quick') {
+        list.sort((a, b) => a.minPerNode - b.minPerNode || b.popularity - a.popularity);
+      } else if (state.sort === 'beginner') {
+        const rank = { 'Beginner': 0, 'Intermediate': 1, 'Deep Dive': 2 };
+        list.sort((a, b) => rank[a.level] - rank[b.level] || b.popularity - a.popularity);
+      } else if (state.sort === 'niche') {
+        list.sort((a, b) => (b.niche ? 1 : 0) - (a.niche ? 1 : 0) || b.popularity - a.popularity);
+      }
+
+      return list;
+    }
+
+    /* =====================================================================
+       5. RENDER UI SECTIONS
+       ===================================================================== */
+    function renderStaticMascots() {
+      document.getElementById('brandPipLogo').innerHTML = getTopicMascot('general', 40);
+      document.getElementById('requestMascot').innerHTML = getTopicMascot('general', 54);
+      document.getElementById('heroMascots').innerHTML = `
+        <div style="transform:translateX(12px) rotate(-6deg);">${getTopicMascot('cooking', 74)}</div>
+        <div style="z-index:2; transform:translateY(-4px);">${getTopicMascot('general', 92)}</div>
+        <div style="transform:translateX(-12px) rotate(6deg);">${getTopicMascot('fitness', 74)}</div>
+      `;
+    }
+
+    function renderActivePathsDock() {
+      const sec = document.getElementById('activePathsSection');
+      const countEl = document.getElementById('sidebarEnrolledCount');
+      countEl.textContent = `${state.enrolled.length} / 3 ideal paths`;
+      countEl.style.color = state.enrolled.length > 3 ? 'var(--orange-dark)' : 'var(--green-dark)';
+
+      if (state.enrolled.length === 0) {
+        sec.innerHTML = '';
+        return;
+      }
+
+      const enrolledCourses = state.enrolled.map(id => COURSES.find(c => c.id === id)).filter(Boolean);
+      sec.innerHTML = `
+        <div class="section-head">
+          <h2 class="section-title">
+            <span>🗺️ My Active Paths</span>
+            <span class="badge" style="background:${enrolledCourses.length > 3 ? 'var(--orange-light)' : 'var(--green-light)'}; color:${enrolledCourses.length > 3 ? 'var(--orange-dark)' : 'var(--green-dark)'};">
+              ${enrolledCourses.length} enrolled
+            </span>
+          </h2>
+          ${enrolledCourses.length > 3 ? `<span style="font-size:12.5px; font-weight:800; color:var(--orange-dark);">💡 Tip: 1–3 active paths keeps daily streaks super easy!</span>` : ''}
+        </div>
+        <div class="active-chips-row">
+          ${enrolledCourses.map(c => {
+            const t = getTopicObj(c.topic);
+            return `
+              <button class="active-path-pill" onclick="openCourseModal('${c.id}')">
+                <span style="font-size:22px;">${c.icon}</span>
+                <div style="text-align:left;">
+                  <div style="font-size:14px; font-weight:900; color:var(--ink);">${c.title}</div>
+                  <div style="font-size:11.5px; font-weight:800; color:${t.dark};">Node 1 ready • ${c.minPerNode}m/day</div>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderTopicRail() {
+      const rail = document.getElementById('topicRail');
+      rail.innerHTML = TOPICS.map(t => {
+        const count = t.id === 'all' ? COURSES.length : COURSES.filter(c => c.topic === t.id).length;
+        const isActive = state.topic === t.id;
+        return `
+          <button class="topic-chip ${isActive ? 'active' : ''}" onclick="setTopic('${t.id}')">
+            <span>${t.ico}</span>
+            <span>${t.label}</span>
+            <span class="chip-count">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderSubFilters() {
+      const wrap = document.getElementById('subFilterPills');
+      wrap.innerHTML = `
+        <button class="mini-pill ${state.maxMin === 5 ? 'active' : ''}" onclick="toggleQuickFive()">⚡ 5 Min / Day</button>
+        <button class="mini-pill ${state.nicheOnly ? 'active' : ''}" onclick="toggleNicheOnly()">🎯 Hyper-Specific</button>
+        <button class="mini-pill ${state.level === 'Beginner' ? 'active' : ''}" onclick="toggleLevel('Beginner')">🌱 Beginner</button>
+        <button class="mini-pill ${state.level === 'Intermediate' ? 'active' : ''}" onclick="toggleLevel('Intermediate')">🔥 Intermediate</button>
+        <button class="mini-pill ${state.myPathsOnly ? 'active' : ''}" onclick="toggleMyPathsOnly()">✅ Enrolled Only</button>
+      `;
+    }
+
+    function renderCollectionsShelf() {
+      const shelf = document.getElementById('collectionsShelf');
+      const showShelf = state.topic === 'all' && !state.search.trim() && !state.myPathsOnly && !state.nicheOnly && state.maxMin === 0 && state.level === 'all';
+      shelf.style.display = showShelf ? 'grid' : 'none';
+      if (!showShelf) return;
+
+      const collections = [
+        {
+          title: '5-Minute Daily Wins',
+          sub: 'Espresso, Memory Palace, Posture & Space',
+          bg: 'var(--green-light)', border: 'var(--green)', dark: 'var(--green-dark)', ico: '⚡',
+          action: "state.maxMin=5; renderAll();"
+        },
+        {
+          title: 'Weirdly Specific & Fun',
+          sub: 'Sourdough, Chess Traps, V-Taper & Git',
+          bg: 'var(--orange-light)', border: 'var(--orange)', dark: 'var(--orange-dark)', ico: '🎯',
+          action: "state.nicheOnly=true; renderAll();"
+        },
+        {
+          title: 'Body-Part Blueprints',
+          sub: 'Targeted 1-muscle courses (not boring workouts)',
+          bg: 'var(--blue-light)', border: 'var(--blue)', dark: 'var(--blue-dark)', ico: '💪',
+          action: "setTopic('fitness');"
+        }
+      ];
+
+      shelf.innerHTML = collections.map(col => `
+        <button class="collection-banner" style="background:${col.bg}; border-color:${col.border}; border-bottom-color:${col.dark};" onclick="${col.action}">
+          <div>
+            <div style="font-size:15.5px; font-weight:900; color:${col.dark};">${col.title}</div>
+            <div style="font-size:12.5px; font-weight:800; color:var(--ink); opacity:0.8; margin-top:2px;">${col.sub}</div>
+          </div>
+          <span style="font-size:26px;">${col.ico}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderCoursesGrid() {
+      const courses = getFilteredCourses();
+      const grid = document.getElementById('coursesGrid');
+      const heading = document.getElementById('resultsHeading');
+      const resetBtn = document.getElementById('resetFiltersBtn');
+
+      const hasActiveFilters = state.topic !== 'all' || state.search.trim() !== '' || state.level !== 'all' || state.maxMin > 0 || state.nicheOnly || state.myPathsOnly;
+      resetBtn.style.display = hasActiveFilters ? 'inline-flex' : 'none';
+
+      const topicLabel = state.myPathsOnly ? 'My Enrolled Paths' : state.topic === 'all' ? 'All Courses' : getTopicObj(state.topic).label;
+      heading.innerHTML = `${topicLabel} <span class="badge" style="background:var(--surface); color:var(--muted);">${courses.length}</span>`;
+
+      if (courses.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column:1/-1; text-align:center; padding:42px 20px; background:var(--surface); border-radius:22px; border:2px solid var(--border);">
+            ${getTopicMascot('general', 84)}
+            <h3 style="margin:10px 0 6px; font-size:20px; font-weight:900;">No courses match that combo yet!</h3>
+            <p style="margin:0 0 16px; font-size:14.5px; font-weight:700; color:var(--muted);">Try clearing a filter — or request "${escapeHtml(state.search || 'that topic')}" in the box below!</p>
+            <button class="btn btn-blue btn-sm" onclick="resetAllFilters()">Show All Courses</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = courses.map(c => {
+        const t = getTopicObj(c.topic);
+        const isEnrolled = state.enrolled.includes(c.id);
+
+        return `
+          <article class="course-card ${isEnrolled ? 'enrolled' : ''}" style="--card-accent:${t.color};" onclick="openCourseModal('${c.id}')">
+            <div class="card-top-row">
+              <div class="course-icon-box" style="background:${t.light};">${c.icon}</div>
+              <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
+                ${isEnrolled ? `<span class="badge badge-enrolled">✓ Enrolled</span>` : ''}
+                ${!isEnrolled && c.niche ? `<span class="badge badge-niche">Specific</span>` : ''}
+                <span class="badge" style="background:${t.light}; color:${t.dark};">${t.label.split(' ')[0]}</span>
+              </div>
+            </div>
+
+            <h3 class="course-title">${c.title}</h3>
+            <p class="course-desc">${c.desc}</p>
+
+            <div class="course-tags">
+              <span class="tag-pill">${c.level}</span>
+              ${c.tags.map(tg => `<span class="tag-pill">${tg}</span>`).join('')}
+            </div>
+
+            <div class="card-footer-meta">
+              <span>⏱️ ${c.minPerNode} min/node • ${c.nodes} nodes</span>
+              <span class="mini-cta" style="color:${isEnrolled ? 'var(--green-dark)' : t.dark};">
+                ${isEnrolled ? 'Open →' : 'Preview →'}
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderActivePathsDock();
+      renderTopicRail();
+      renderSubFilters();
+      renderCollectionsShelf();
+      renderCoursesGrid();
+    }
+
+    /* =====================================================================
+       6. INTERACTIVE COURSE PREVIEW MODAL
+       ===================================================================== */
+    function openCourseModal(courseId) {
+      const c = COURSES.find(x => x.id === courseId);
+      if (!c) return;
+      const t = getTopicObj(c.topic);
+      const isEnrolled = state.enrolled.includes(c.id);
+
+      document.getElementById('modalDialog').innerHTML = `
+        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="flex-shrink:0;">${getTopicMascot(t.mascot, 72)}</div>
+            <div>
+              <span class="badge" style="background:${t.light}; color:${t.dark}; margin-bottom:4px;">${t.ico} ${t.label}</span>
+              <h2 style="margin:0; font-size:22px; font-weight:900; line-height:1.2;">${c.title}</h2>
+            </div>
+          </div>
+          <button onclick="closeModal()" style="border:none; background:var(--surface); width:34px; height:34px; border-radius:10px; font-size:17px; font-weight:900; color:var(--muted); cursor:pointer;">✕</button>
+        </div>
+
+        <p style="font-size:14.5px; font-weight:700; color:var(--muted); line-height:1.48; margin:12px 0 10px;">
+          ${c.desc}
+        </p>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+          <span class="tag-pill">⏱️ ~${c.minPerNode} min per node</span>
+          <span class="tag-pill">🗺️ ${c.nodes} interactive nodes</span>
+          <span class="tag-pill">📊 ${c.level}</span>
+          <span class="tag-pill">🛡️ Ideal pace: 1–2 nodes/day</span>
+        </div>
+
+        <div class="modal-roadmap">
+          <div style="font-size:12px; font-weight:900; text-transform:uppercase; letter-spacing:0.5px; color:var(--muted);">Sample Learning Path</div>
+          ${c.roadmap.map((step, i) => `
+            <div class="roadmap-step">
+              <div class="roadmap-dot" style="background:${i === c.roadmap.length - 1 ? 'var(--gold)' : t.color};">
+                ${i === c.roadmap.length - 1 ? '👑' : i + 1}
+              </div>
+              <span>${step}</span>
+            </div>
+          `).join('')}
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          ${isEnrolled ? `
+            <button class="btn btn-green btn-block" onclick="closeModal(); showToast('Launching Node 1 of ${escapeHtml(c.title)}! 🚀')">
+              Continue Path →
+            </button>
+            <button class="btn btn-outline btn-block" style="color:var(--rose-dark);" onclick="toggleEnroll('${c.id}')">
+              Remove from My Paths
+            </button>
+          ` : `
+            <button class="btn btn-block" style="background:${t.color}; color:#fff; border-bottom:4px solid ${t.dark};" onclick="toggleEnroll('${c.id}')">
+              + Add to My Paths & Start
+            </button>
+            <button class="btn btn-outline btn-block" onclick="closeModal()">Keep Browsing</button>
+          `}
+        </div>
+      `;
+
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function toggleEnroll(courseId) {
+      const idx = state.enrolled.indexOf(courseId);
+      const c = COURSES.find(x => x.id === courseId);
+      if (idx >= 0) {
+        state.enrolled.splice(idx, 1);
+        showToast(`Removed "${c.title}" from My Paths`);
+      } else {
+        state.enrolled.unshift(courseId);
+        showToast(`Added "${c.title}" to your active paths! 🎉`);
+      }
+      saveEnrolled();
+      renderAll();
+      openCourseModal(courseId);
+    }
+
+    /* =====================================================================
+       7. FILTER HANDLERS & UTILITIES
+       ===================================================================== */
+    function setTopic(id) {
+      state.topic = id;
+      state.myPathsOnly = false;
+      renderAll();
+    }
+
+    function onSearchInput(val) {
+      state.search = val;
+      document.getElementById('searchClearBtn').classList.toggle('visible', val.trim().length > 0);
+      renderAll();
+    }
+
+    function clearSearch() {
+      state.search = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchClearBtn').classList.remove('visible');
+      renderAll();
+    }
+
+    function toggleQuickFive() {
+      state.maxMin = state.maxMin === 5 ? 0 : 5;
+      renderAll();
+    }
+
+    function toggleNicheOnly() {
+      state.nicheOnly = !state.nicheOnly;
+      renderAll();
+    }
+
+    function toggleLevel(lvl) {
+      state.level = state.level === lvl ? 'all' : lvl;
+      renderAll();
+    }
+
+    function toggleMyPathsOnly() {
+      state.myPathsOnly = !state.myPathsOnly;
+      if (state.myPathsOnly) state.topic = 'all';
+      renderAll();
+    }
+
+    function onSortChange(val) {
+      state.sort = val;
+      renderAll();
+    }
+
+    function resetAllFilters() {
+      state.topic = 'all';
+      state.search = '';
+      state.level = 'all';
+      state.maxMin = 0;
+      state.nicheOnly = false;
+      state.myPathsOnly = false;
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchClearBtn').classList.remove('visible');
+      renderAll();
+    }
+
+    function submitTopicRequest(e) {
+      e.preventDefault();
+      const inp = document.getElementById('requestInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      inp.value = '';
+      showToast(`Awesome idea! "${val}" added to the community request list ✨`);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Boot mockup
+    renderStaticMascots();
+    renderAll();
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "librelearn": {
+      "command": "node",
+      "args": ["packages/mcp-server/dist/index.js"],
+      "env": {
+        "LIBRELEARN_COURSES_DIR": "./courses"
+      }
+    }
+  }
+}

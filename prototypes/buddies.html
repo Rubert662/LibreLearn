@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mascot Studio — Cohesive Vector SVG Pack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f7f7;
+      --card: #ffffff;
+      --border: #e5e5e5;
+      --border-dark: #d1d1d1;
+      --ink: #3c3c3c;
+      --muted: #777777;
+      --green: #58cc02;
+      --green-dark: #46a302;
+      --blue: #1cb0f6;
+      --blue-dark: #1899d6;
+      --font: 'Nunito', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 28px 18px 80px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      margin: 0 auto 20px;
+      max-width: 620px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .pill-btn {
+      font-family: var(--font);
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      border-bottom: 4px solid var(--border-dark);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+
+    .pill-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .pill-btn.active {
+      background: #ddf4ff;
+      border-color: var(--blue);
+      border-bottom-color: var(--blue-dark);
+      color: var(--blue-dark);
+    }
+
+    .swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px var(--border-dark);
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .swatch:hover { transform: scale(1.1); }
+    .swatch.active { box-shadow: 0 0 0 3px var(--ink); transform: scale(1.12); }
+
+    /* Before/After Upgrade Showcase */
+    .upgrade-banner {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 24px;
+      margin-bottom: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .upgrade-compare {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .compare-box {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 18px;
+      text-align: center;
+    }
+    .compare-box.upgraded {
+      background: #e7f9d7;
+      border-color: var(--green);
+    }
+    .compare-tag {
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .compare-box.upgraded .compare-tag { color: var(--green-dark); }
+
+    /* Mascot Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .mascot-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-bottom: 5px solid var(--border-dark);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mascot-name {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .topic-badge {
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .stage {
+      background: var(--bg);
+      border: 2px dashed var(--border);
+      border-radius: 18px;
+      height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage svg {
+      transition: transform 0.2s cubic-bezier(.34,1.56,.64,1);
+    }
+    .mascot-card:hover .stage svg {
+      transform: translateY(-5px) scale(1.04);
+    }
+
+    .size-preview {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      opacity: 0.85;
+    }
+
+    .mascot-desc {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .btn {
+      font-family: var(--font);
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.08s ease, filter 0.12s ease;
+    }
+    .btn:active { transform: translateY(2px); }
+
+    .btn-primary {
+      background: var(--green);
+      color: #fff;
+      border-bottom: 4px solid var(--green-dark);
+    }
+    .btn-primary:hover { filter: brightness(1.04); }
+    .btn-primary:active { border-bottom-width: 2px; }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border: 2px solid var(--border);
+      border-bottom: 4px solid var(--border-dark);
+    }
+    .btn-outline:hover { background: var(--bg); }
+    .btn-outline:active { border-bottom-width: 2px; }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 14px;
+      transition: transform 0.22s ease;
+      z-index: 99;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <div class="container">
+    <header>
+      <h1>Cohesive Vector SVG Mascot Pack</h1>
+      <p class="subtitle">
+        100% pure lightweight SVGs built on a unified 120×120 vector grid—crisp two-tone depth, specular highlights, double-glint eyes, and live mood switching. Click <strong>Copy SVG</strong> or <strong>Download</strong> on any buddy!
+      </p>
+    </header>
+
+    <!-- Global Controls -->
+    <div class="controls-bar">
+      <div class="control-group" id="moodControls">
+        <span class="control-label">Mood:</span>
+      </div>
+      <div class="control-group" id="themeControls">
+        <span class="control-label">Color:</span>
+      </div>
+    </div>
+
+    <!-- Reppy v1 vs Upgraded Reppy v2 -->
+    <section class="upgrade-banner">
+      <div style="flex:1; min-width:250px;">
+        <span class="topic-badge" style="background:#e7f9d7; color:#46a302;">Upgraded Original</span>
+        <h2 style="margin:6px 0; font-size:22px; font-weight:900;">Reppy v1 → Reppy v2</h2>
+        <p style="margin:0; font-size:14px; font-weight:700; color:var(--muted); line-height:1.45;">
+          What changed: contoured handle bevel, flat kettlebell base rim, sporty sweatband, energetic stubby arms & sneakers, richer double-glint eyes, and a soft ground shadow so he feels alive on any screen.
+        </p>
+      </div>
+      <div class="upgrade-compare">
+        <div class="compare-box">
+          <div class="compare-tag">Original v1</div>
+          <div id="reppyV1Slot"></div>
+        </div>
+        <div style="font-size:24px; font-weight:900; color:var(--muted);">→</div>
+        <div class="compare-box upgraded">
+          <div class="compare-tag">Upgraded v2</div>
+          <div id="reppyV2Slot"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Mascots Grid -->
+    <section class="grid" id="mascotGrid"></section>
+  </div>
+
+  <script>
+    /* =====================================================================
+       COLOR PALETTES (Each mascot uses its default palette or global override)
+       ===================================================================== */
+    const PALETTES = {
+      auto:   { name: 'Default', main: null },
+      green:  { name: 'Green',   main: '#58cc02', dark: '#46a302', light: '#e7f9d7', accent: '#ffc800' },
+      blue:   { name: 'Blue',    main: '#1cb0f6', dark: '#1899d6', light: '#ddf4ff', accent: '#ffc800' },
+      orange: { name: 'Orange',  main: '#ff9600', dark: '#d97706', light: '#fff3d6', accent: '#1cb0f6' },
+      rose:   { name: 'Rose',    main: '#ff4b6e', dark: '#d92b4e', light: '#ffe3e9', accent: '#ffc800' },
+      purple: { name: 'Purple',  main: '#ce82ff', dark: '#a55eea', light: '#f4e6ff', accent: '#ffc800' }
+    };
+
+    const MOODS = [
+      { id: 'happy',     label: '😊 Happy' },
+      { id: 'celebrate', label: '🎉 Celebrate' },
+      { id: 'coach',     label: '🎯 Focused' },
+      { id: 'warn',      label: '⚠️ Alert' },
+      { id: 'chill',     label: '😌 Chill' }
+    ];
+
+    let currentMood = 'happy';
+    let currentTheme = 'auto';
+
+    /* =====================================================================
+       SHARED EXPRESSIVE FACE SYSTEM (Works across all mascots!)
+       ===================================================================== */
+    function buildFace({ cx = 60, cy = 66, spread = 13, mood = 'happy', ink = '#262626', blush = true, glowing = false }) {
+      const lx = cx - spread;
+      const rx = cx + spread;
+      const my = cy + 11;
+
+      const cheekMarkup = blush ? `
+        <ellipse cx="${lx - 7}" cy="${cy + 6}" rx="5" ry="3.2" fill="#ff7675" opacity="${glowing ? '0.35' : '0.45'}"/>
+        <ellipse cx="${rx + 7}" cy="${cy + 6}" rx="5" ry="3.2" fill="#ff7675" opacity="${glowing ? '0.35' : '0.45'}"/>
+      ` : '';
+
+      const eyeColor = glowing ? '#5ce1e6' : ink;
+      const glintColor = '#ffffff';
+
+      let eyes = `
+        <circle cx="${lx}" cy="${cy}" r="5.6" fill="${eyeColor}"/>
+        <circle cx="${lx - 1.8}" cy="${cy - 1.8}" r="2.1" fill="${glintColor}"/>
+        <circle cx="${lx + 1.8}" cy="${cy + 1.8}" r="0.95" fill="${glintColor}" opacity="0.85"/>
+        <circle cx="${rx}" cy="${cy}" r="5.6" fill="${eyeColor}"/>
+        <circle cx="${rx - 1.8}" cy="${cy - 1.8}" r="2.1" fill="${glintColor}"/>
+        <circle cx="${rx + 1.8}" cy="${cy + 1.8}" r="0.95" fill="${glintColor}" opacity="0.85"/>
+      `;
+      let mouth = `<path d="M${cx - 7.5} ${my - 1} Q${cx} ${my + 7.5} ${cx + 7.5} ${my - 1}" fill="none" stroke="${eyeColor}" stroke-width="3.6" stroke-linecap="round"/>`;
+      let fx = '';
+
+      if (mood === 'celebrate') {
+        eyes = `
+          <path d="M${lx - 5.5} ${cy + 1} Q${lx} ${cy - 7} ${lx + 5.5} ${cy + 1}" fill="none" stroke="${eyeColor}" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M${rx - 5.5} ${cy + 1} Q${rx} ${cy - 7} ${rx + 5.5} ${cy + 1}" fill="none" stroke="${eyeColor}" stroke-width="3.8" stroke-linecap="round"/>
+        `;
+        mouth = `
+          <path d="M${cx - 9} ${my - 2} Q${cx} ${my + 12} ${cx + 9} ${my - 2} Z" fill="${eyeColor}"/>
+          <path d="M${cx - 4.5} ${my + 4.5} Q${cx} ${my + 8.5} ${cx + 4.5} ${my + 4.5}" fill="#ff6b81"/>
+        `;
+        fx = `
+          <path d="M16 30 L19 22 L22 30 L30 33 L22 36 L19 44 L16 36 L8 33 Z" fill="#ffc800"/>
+          <circle cx="104" cy="28" r="4.5" fill="#1cb0f6"/>
+          <circle cx="107" cy="46" r="3" fill="#ff9600"/>
+          <circle cx="14" cy="54" r="3" fill="#ff4b6e"/>
+        `;
+      } else if (mood === 'coach') {
+        eyes += `
+          <path d="M${lx - 6} ${cy - 9} L${lx + 5} ${cy - 6.5}" stroke="${eyeColor}" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M${rx + 6} ${cy - 9} L${rx - 5} ${cy - 6.5}" stroke="${eyeColor}" stroke-width="3.2" stroke-linecap="round"/>
+        `;
+        mouth = `<path d="M${cx - 6.5} ${my + 1} Q${cx + 1} ${my + 4.5} ${cx + 7.5} ${my - 1.5}" fill="none" stroke="${eyeColor}" stroke-width="3.5" stroke-linecap="round"/>`;
+      } else if (mood === 'warn') {
+        eyes = `
+          <circle cx="${lx}" cy="${cy}" r="6.2" fill="#ffffff"/>
+          <circle cx="${lx}" cy="${cy}" r="3.4" fill="${ink}"/>
+          <circle cx="${rx}" cy="${cy}" r="6.2" fill="#ffffff"/>
+          <circle cx="${rx}" cy="${cy}" r="3.4" fill="${ink}"/>
+          <path d="M${lx - 5} ${cy - 10} L${lx + 4} ${cy - 8}" stroke="${eyeColor}" stroke-width="3" stroke-linecap="round"/>
+          <path d="M${rx + 5} ${cy - 10} L${rx - 4} ${cy - 8}" stroke="${eyeColor}" stroke-width="3" stroke-linecap="round"/>
+        `;
+        mouth = `<ellipse cx="${cx}" cy="${my + 2}" rx="4.5" ry="5.5" fill="${eyeColor}"/>`;
+        fx = `
+          <circle cx="98" cy="28" r="11" fill="#ff4b4b"/>
+          <circle cx="98" cy="28" r="11" fill="none" stroke="#fff" stroke-width="2.5"/>
+          <text x="98" y="33" text-anchor="middle" fill="#fff" font-family="Nunito,sans-serif" font-size="14" font-weight="900">!</text>
+        `;
+      } else if (mood === 'chill') {
+        eyes = `
+          <path d="M${lx - 5.5} ${cy} Q${lx} ${cy + 5.5} ${lx + 5.5} ${cy}" fill="none" stroke="${eyeColor}" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M${rx - 5.5} ${cy} Q${rx} ${cy + 5.5} ${rx + 5.5} ${cy}" fill="none" stroke="${eyeColor}" stroke-width="3.5" stroke-linecap="round"/>
+        `;
+        mouth = `<path d="M${cx - 5.5} ${my} Q${cx} ${my + 4.5} ${cx + 5.5} ${my}" fill="none" stroke="${eyeColor}" stroke-width="3.3" stroke-linecap="round"/>`;
+        fx = `
+          <text x="91" y="30" fill="#a55eea" font-family="Nunito,sans-serif" font-size="14" font-weight="900">z</text>
+          <text x="100" y="21" fill="#1cb0f6" font-family="Nunito,sans-serif" font-size="11" font-weight="900">z</text>
+        `;
+      }
+
+      return `${cheekMarkup}${eyes}${mouth}${fx}`;
+    }
+
+    /* =====================================================================
+       ORIGINAL REPPY v1 (For side-by-side comparison)
+       ===================================================================== */
+    function getReppyV1SVG(size = 96) {
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 36 C32 14, 68 14, 68 36" stroke="#46a302" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <path d="M34 35 C34 17, 66 17, 66 35" stroke="#58cc02" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <rect x="19" y="32" width="62" height="58" rx="28" fill="#46a302"/>
+          <rect x="19" y="29" width="62" height="55" rx="27" fill="#58cc02"/>
+          <ellipse cx="34" cy="40" rx="8" ry="4" transform="rotate(-24 34 40)" fill="#ffffff" opacity="0.32"/>
+          <circle cx="30" cy="61" r="4.5" fill="#ff7675" opacity="0.45"/>
+          <circle cx="70" cy="61" r="4.5" fill="#ff7675" opacity="0.45"/>
+          <circle cx="38" cy="54" r="5" fill="#2b2b2b"/>
+          <circle cx="36.5" cy="52.5" r="1.8" fill="#fff"/>
+          <circle cx="62" cy="54" r="5" fill="#2b2b2b"/>
+          <circle cx="60.5" cy="52.5" r="1.8" fill="#fff"/>
+          <path d="M43 65 Q50 72 57 65" fill="none" stroke="#2b2b2b" stroke-width="3.6" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    /* =====================================================================
+       6 COHESIVE VECTOR MASCOTS
+       ===================================================================== */
+    const MASCOTS = [
+      {
+        id: 'reppy',
+        name: 'Reppy v2',
+        topic: 'Fitness & Exercise',
+        defaultPalette: PALETTES.green,
+        desc: 'Upgraded Kettlebell Buddy! Now features a sculpted handle bevel, sporty sweatband, flat weighted base, sneakers, and flexing stubby arms.',
+        render(p, mood, size = 148) {
+          const arms = mood === 'celebrate' ? `
+            <!-- Raised cheering arms -->
+            <path d="M26 66 Q12 52 17 38" stroke="${p.dark}" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <path d="M26 65 Q13 52 17 39" stroke="${p.main}" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+            <circle cx="17" cy="37" r="5.5" fill="${p.main}" stroke="${p.dark}" stroke-width="2"/>
+            <path d="M94 66 Q108 52 103 38" stroke="${p.dark}" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <path d="M94 65 Q107 52 103 39" stroke="${p.main}" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+            <circle cx="103" cy="37" r="5.5" fill="${p.main}" stroke="${p.dark}" stroke-width="2"/>
+          ` : `
+            <!-- Cute flexing arms -->
+            <path d="M26 70 Q13 68 15 55" stroke="${p.dark}" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <path d="M26 69 Q14 67 15.5 55.5" stroke="${p.main}" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+            <circle cx="16" cy="54" r="5.2" fill="${p.main}" stroke="${p.dark}" stroke-width="2"/>
+            <path d="M94 70 Q107 68 105 55" stroke="${p.dark}" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <path d="M94 69 Q106 67 104.5 55.5" stroke="${p.main}" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+            <circle cx="104" cy="54" r="5.2" fill="${p.main}" stroke="${p.dark}" stroke-width="2"/>
+          `;
+
+          return `
+<svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ground shadow -->
+  <ellipse cx="60" cy="110" rx="31" ry="5.5" fill="#000" opacity="0.10"/>
+
+  <!-- Cute little sneakers -->
+  <rect x="38" y="96" width="16" height="12" rx="6" fill="#2b2b2b"/>
+  <rect x="38" y="102" width="16" height="6" rx="3" fill="#ffffff"/>
+  <rect x="66" y="96" width="16" height="12" rx="6" fill="#2b2b2b"/>
+  <rect x="66" y="102" width="16" height="6" rx="3" fill="#ffffff"/>
+
+  <!-- Arms -->
+  ${arms}
+
+  <!-- Sculpted Kettlebell Handle -->
+  <path d="M38 44 C38 14, 82 14, 82 44" stroke="${p.dark}" stroke-width="13" stroke-linecap="round" fill="none"/>
+  <path d="M40 42 C40 18, 80 18, 80 42" stroke="${p.main}" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+  <path d="M47 22 Q60 17 72 22" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- Kettlebell Body (Outer shadow shell + Vibrant core) -->
+  <path d="M25 65 C25 43, 38 35, 60 35 C82 35, 95 43, 95 65 C95 88, 84 100, 60 100 C36 100, 25 88, 25 65 Z" fill="${p.dark}"/>
+  <path d="M25 62 C25 42, 38 35, 60 35 C82 35, 95 42, 95 62 C95 83, 84 94, 60 94 C36 94, 25 83, 25 62 Z" fill="${p.main}"/>
+
+  <!-- Flat kettlebell base rim detail -->
+  <path d="M40 94 Q60 98 80 94" stroke="#000" stroke-width="2.5" stroke-linecap="round" opacity="0.14"/>
+
+  <!-- Sporty Sweatband -->
+  <path d="M28 52 Q60 44 92 52 L93 60 Q60 52 27 60 Z" fill="#ffffff"/>
+  <path d="M28 55.5 Q60 47.5 92 55.5" stroke="${p.accent}" stroke-width="3" fill="none"/>
+
+  <!-- Specular Gloss -->
+  <ellipse cx="40" cy="43" rx="8" ry="3.5" transform="rotate(-18 40 43)" fill="#ffffff" opacity="0.38"/>
+
+  <!-- Expressive Face -->
+  ${buildFace({ cx: 60, cy: 69, spread: 13.5, mood })}
+</svg>`.trim();
+        }
+      },
+
+      {
+        id: 'pip',
+        name: 'Pip',
+        topic: 'General Learning',
+        defaultPalette: PALETTES.blue,
+        desc: 'Your go-to General Learning buddy! A joyful rounded hardcover book with crisp cream pages, a golden bookmark tuft, and eager scholar energy.',
+        render(p, mood, size = 148) {
+          const waveArm = mood === 'celebrate'
+            ? `<path d="M94 64 Q109 48 104 35" stroke="${p.dark}" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="104" cy="34" r="4.8" fill="${p.main}" stroke="${p.dark}" stroke-width="2"/>`
+            : `<path d="M94 66 Q107 62 104 51" stroke="${p.dark}" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="104" cy="50" r="4.8" fill="${p.main}" stroke="${p.dark}" stroke-width="2"/>`;
+
+          return `
+<svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ground shadow -->
+  <ellipse cx="60" cy="110" rx="30" ry="5.5" fill="#000" opacity="0.10"/>
+
+  <!-- Little feet -->
+  <rect x="41" y="96" width="13" height="11" rx="5.5" fill="${p.dark}"/>
+  <rect x="66" y="96" width="13" height="11" rx="5.5" fill="${p.dark}"/>
+
+  <!-- Left & Right Arms -->
+  <path d="M26 67 Q14 72 17 82" stroke="${p.dark}" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <circle cx="17" cy="82" r="4.8" fill="${p.main}" stroke="${p.dark}" stroke-width="2"/>
+  ${waveArm}
+
+  <!-- Golden Bookmark Ribbon Tuft sticking out top -->
+  <path d="M68 28 L68 12 Q68 9 72 10 L82 14 L77 20 L83 25 L68 30 Z" fill="#ffc800" stroke="#e5a400" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- Book Back Cover & Depth -->
+  <rect x="26" y="24" width="68" height="77" rx="16" fill="${p.dark}"/>
+
+  <!-- Crisp Cream Pages Block along right & bottom -->
+  <rect x="33" y="28" width="60" height="69" rx="12" fill="#fff8e1"/>
+  <line x1="87" y1="36" x2="87" y2="88" stroke="#e6d6a8" stroke-width="2" stroke-linecap="round"/>
+  <line x1="40" y1="92" x2="84" y2="92" stroke="#e6d6a8" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Book Front Hardcover -->
+  <rect x="24" y="22" width="63" height="72" rx="15" fill="${p.main}"/>
+
+  <!-- Book Spine Groove -->
+  <rect x="24" y="22" width="13" height="72" rx="12" fill="${p.dark}" opacity="0.35"/>
+  <line x1="37" y1="26" x2="37" y2="90" stroke="#ffffff" stroke-width="2" opacity="0.28"/>
+
+  <!-- Little Golden Spark Badge on corner -->
+  <path d="M77 32 L79 27 L81 32 L86 34 L81 36 L79 41 L77 36 L72 34 Z" fill="#ffffff" opacity="0.88"/>
+
+  <!-- Specular Highlight -->
+  <rect x="42" y="28" width="16" height="5" rx="2.5" fill="#ffffff" opacity="0.35"/>
+
+  <!-- Expressive Face centered on front cover -->
+  ${buildFace({ cx: 58, cy: 59, spread: 11.5, mood })}
+</svg>`.trim();
+        }
+      },
+
+      {
+        id: 'byte',
+        name: 'Byte',
+        topic: 'Coding & Tech',
+        defaultPalette: PALETTES.purple,
+        desc: 'Friendly retro-cute bot with a dark rounded terminal visor, glowing cyan pixel-soft eyes, and a glowing Wi-Fi/idea antenna.',
+        render(p, mood, size = 148) {
+          return `
+<svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ground shadow -->
+  <ellipse cx="60" cy="110" rx="30" ry="5.5" fill="#000" opacity="0.10"/>
+
+  <!-- Antenna -->
+  <line x1="60" y1="30" x2="60" y2="16" stroke="${p.dark}" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="60" cy="14" r="6.5" fill="#ffc800" stroke="#e5a400" stroke-width="2.2"/>
+  <circle cx="58" cy="12" r="2" fill="#ffffff" opacity="0.8"/>
+
+  <!-- Side Ear Bolts -->
+  <rect x="17" y="54" width="10" height="20" rx="5" fill="${p.dark}"/>
+  <rect x="93" y="54" width="10" height="20" rx="5" fill="${p.dark}"/>
+
+  <!-- Little Hover-Feet -->
+  <rect x="39" y="96" width="15" height="10" rx="5" fill="#2b2b2b"/>
+  <rect x="66" y="96" width="15" height="10" rx="5" fill="#2b2b2b"/>
+
+  <!-- Chassis Body (3D Tactile Shell) -->
+  <rect x="23" y="31" width="74" height="69" rx="24" fill="${p.dark}"/>
+  <rect x="23" y="28" width="74" height="65" rx="24" fill="${p.main}"/>
+
+  <!-- Specular Highlight -->
+  <rect x="34" y="33" width="22" height="5" rx="2.5" fill="#ffffff" opacity="0.36"/>
+
+  <!-- Dark Recessed Screen Visor -->
+  <rect x="31" y="42" width="58" height="42" rx="14" fill="#1e293b"/>
+  <path d="M37 46 L52 46" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.18"/>
+
+  <!-- Little LED chest dots -->
+  <circle cx="49" cy="89" r="2.2" fill="#58cc02"/>
+  <circle cx="60" cy="89" r="2.2" fill="#ffc800"/>
+  <circle cx="71" cy="89" r="2.2" fill="#ff4b6e"/>
+
+  <!-- Glowing Screen Face -->
+  ${buildFace({ cx: 60, cy: 60, spread: 12, mood, glowing: true })}
+</svg>`.trim();
+        }
+      },
+
+      {
+        id: 'cadence',
+        name: 'Cadence',
+        topic: 'Music & Audio',
+        defaultPalette: PALETTES.orange,
+        desc: 'Groovy Beat Buddy wearing oversized cushioned studio headphones, bouncing to rhythm with crisp floating notes.',
+        render(p, mood, size = 148) {
+          return `
+<svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ground shadow -->
+  <ellipse cx="60" cy="110" rx="29" ry="5.5" fill="#000" opacity="0.10"/>
+
+  <!-- Floating Mini Music Note -->
+  <path d="M98 20 L98 33 M98 20 L108 17 L108 29" stroke="#1cb0f6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="95" cy="34" r="3.8" fill="#1cb0f6"/>
+  <circle cx="105" cy="30" r="3.8" fill="#1cb0f6"/>
+
+  <!-- Little Dancing Feet -->
+  <ellipse cx="46" cy="101" rx="8.5" ry="5.5" transform="rotate(-10 46 101)" fill="${p.dark}"/>
+  <ellipse cx="74" cy="101" rx="8.5" ry="5.5" transform="rotate(10 74 101)" fill="${p.dark}"/>
+
+  <!-- Headphone Arch -->
+  <path d="M22 60 C22 18, 98 18, 98 60" stroke="#2b2b2b" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <path d="M26 56 C26 23, 94 23, 94 56" stroke="#4a4a4a" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Plump Round Body -->
+  <circle cx="60" cy="68" r="33" fill="${p.dark}"/>
+  <circle cx="60" cy="65" r="32" fill="${p.main}"/>
+
+  <!-- Gloss Highlight -->
+  <ellipse cx="46" cy="46" rx="9" ry="4.5" transform="rotate(-28 46 46)" fill="#ffffff" opacity="0.36"/>
+
+  <!-- Chunky Headphone Ear Cups -->
+  <rect x="14" y="51" width="15" height="28" rx="7.5" fill="#1cb0f6" stroke="#1899d6" stroke-width="2.5"/>
+  <rect x="25" y="54" width="6" height="22" rx="3" fill="#2b2b2b"/>
+  <rect x="91" y="51" width="15" height="28" rx="7.5" fill="#1cb0f6" stroke="#1899d6" stroke-width="2.5"/>
+  <rect x="89" y="54" width="6" height="22" rx="3" fill="#2b2b2b"/>
+
+  <!-- Expressive Face -->
+  ${buildFace({ cx: 60, cy: 64, spread: 12.5, mood })}
+</svg>`.trim();
+        }
+      },
+
+      {
+        id: 'sprout',
+        name: 'Sprout',
+        topic: 'Cooking & Nutrition',
+        defaultPalette: { main: '#82d616', dark: '#3d8c14', light: '#ecf9d9', accent: '#ffc800' },
+        desc: 'Wholesome Avocado Chef! Rich dark peel, creamy bright center, warm glossy pit belly, and a puffy mini chef toque.',
+        render(p, mood, size = 148) {
+          const innerFlesh = currentTheme === 'auto' ? '#b8f261' : p.light;
+          return `
+<svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ground shadow -->
+  <ellipse cx="60" cy="110" rx="28" ry="5.5" fill="#000" opacity="0.10"/>
+
+  <!-- Little Stubby Arms -->
+  <path d="M29 73 Q17 69 19 59" stroke="${p.dark}" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+  <path d="M91 73 Q103 69 101 59" stroke="${p.dark}" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Little Feet -->
+  <rect x="44" y="98" width="11" height="9" rx="4.5" fill="${p.dark}"/>
+  <rect x="65" y="98" width="11" height="9" rx="4.5" fill="${p.dark}"/>
+
+  <!-- Avocado Outer Skin Silhouette -->
+  <path d="M60 28 C44 28, 37 46, 30 63 C23 81, 34 102, 60 102 C86 102, 97 81, 90 63 C83 46, 76 28, 60 28 Z" fill="${p.dark}"/>
+  <!-- Mid Avocado Ring -->
+  <path d="M60 32 C47 32, 40 48, 34 64 C28 80, 38 97, 60 97 C82 97, 92 80, 86 64 C80 48, 73 32, 60 32 Z" fill="${p.main}"/>
+  <!-- Creamy Inner Flesh -->
+  <path d="M60 37 C50 37, 44 51, 39 65 C34 78, 43 92, 60 92 C77 92, 86 78, 81 65 C76 51, 70 37, 60 37 Z" fill="${innerFlesh}"/>
+
+  <!-- Cute Glossy Round Belly Pit -->
+  <circle cx="60" cy="80" r="11" fill="#8d5524"/>
+  <circle cx="60" cy="79" r="9.5" fill="#a86a32"/>
+  <ellipse cx="56.5" cy="75.5" rx="3.5" ry="1.8" transform="rotate(-30 56.5 75.5)" fill="#ffffff" opacity="0.38"/>
+
+  <!-- Puffy Mini Chef Hat (Toque) -->
+  <circle cx="49" cy="20" r="8.5" fill="#ffffff" stroke="#d8d8d8" stroke-width="2"/>
+  <circle cx="60" cy="16" r="10" fill="#ffffff" stroke="#d8d8d8" stroke-width="2"/>
+  <circle cx="71" cy="20" r="8.5" fill="#ffffff" stroke="#d8d8d8" stroke-width="2"/>
+  <rect x="46" y="21" width="28" height="12" rx="4" fill="#ffffff" stroke="#d8d8d8" stroke-width="2"/>
+  <line x1="47" y1="29" x2="73" y2="29" stroke="#ff4b6e" stroke-width="2.5"/>
+
+  <!-- Expressive Face right above belly pit -->
+  ${buildFace({ cx: 60, cy: 55, spread: 10.5, mood })}
+</svg>`.trim();
+        }
+      },
+
+      {
+        id: 'nova',
+        name: 'Nova',
+        topic: 'Science & Discovery',
+        defaultPalette: PALETTES.rose,
+        desc: 'Sparkling Chemistry Flask Buddy! Crisp glass sheen, vibrant glowing potion fill, and playful bubbles floating out the top.',
+        render(p, mood, size = 148) {
+          return `
+<svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ground shadow -->
+  <ellipse cx="60" cy="110" rx="30" ry="5.5" fill="#000" opacity="0.10"/>
+
+  <!-- Floating Bubbles rising out of flask -->
+  <circle cx="53" cy="15" r="4.5" fill="${p.main}" opacity="0.85"/>
+  <circle cx="51.5" cy="13.5" r="1.4" fill="#ffffff"/>
+  <circle cx="67" cy="10" r="3.2" fill="#ffc800"/>
+  <circle cx="64" cy="21" r="2.8" fill="${p.main}" opacity="0.7"/>
+
+  <!-- Flask Glass Neck & Base Outline -->
+  <path d="M48 27 L48 44 L28 77 C21 89, 29 103, 44 103 L76 103 C91 103, 99 89, 92 77 L72 44 L72 27 Z" fill="#e6f4fa" stroke="#b8dce8" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Vibrant Bubbling Liquid Inside -->
+  <path d="M36 64 Q48 59 60 64 Q72 69 84 64 L90 77 C96 87, 89 99, 76 99 L44 99 C31 99, 24 87, 30 77 Z" fill="${p.dark}"/>
+  <path d="M36 62 Q48 57 60 62 Q72 67 84 62 L89 74 C94 84, 88 94, 76 94 L44 94 C32 94, 26 84, 31 74 Z" fill="${p.main}"/>
+
+  <!-- Flask Flared Top Rim -->
+  <rect x="43" y="23" width="34" height="7" rx="3.5" fill="#ffffff" stroke="#b8dce8" stroke-width="2.8"/>
+
+  <!-- Glass Shine Streak -->
+  <path d="M40 66 L33 78" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="81" cy="78" r="2.8" fill="#ffffff" opacity="0.45"/>
+  <circle cx="75" cy="70" r="1.8" fill="#ffffff" opacity="0.45"/>
+
+  <!-- Expressive Face on the potion belly -->
+  ${buildFace({ cx: 60, cy: 76, spread: 12, mood })}
+</svg>`.trim();
+        }
+      }
+    ];
+
+    /* =====================================================================
+       RENDER STUDIO UI
+       ===================================================================== */
+    function resolvePalette(mascot) {
+      if (currentTheme === 'auto') return mascot.defaultPalette;
+      return PALETTES[currentTheme];
+    }
+
+    function renderControls() {
+      document.getElementById('moodControls').innerHTML =
+        `<span class="control-label">Mood:</span>` +
+        MOODS.map(m => `
+          <button class="pill-btn ${currentMood === m.id ? 'active' : ''}" onclick="setMood('${m.id}')">${m.label}</button>
+        `).join('');
+
+      document.getElementById('themeControls').innerHTML =
+        `<span class="control-label">Color:</span>` +
+        Object.entries(PALETTES).map(([key, val]) => {
+          if (key === 'auto') {
+            return `<button class="pill-btn ${currentTheme === 'auto' ? 'active' : ''}" onclick="setTheme('auto')">Original Colors</button>`;
+          }
+          return `<button class="swatch ${currentTheme === key ? 'active' : ''}" style="background:${val.main};" title="${val.name}" onclick="setTheme('${key}')"></button>`;
+        }).join('');
+    }
+
+    function renderAll() {
+      renderControls();
+
+      // Render v1 vs v2 upgrade showcase
+      const reppy = MASCOTS[0];
+      document.getElementById('reppyV1Slot').innerHTML = getReppyV1SVG(92);
+      document.getElementById('reppyV2Slot').innerHTML = reppy.render(resolvePalette(reppy), currentMood, 102);
+
+      // Render Mascot Grid
+      const grid = document.getElementById('mascotGrid');
+      grid.innerHTML = MASCOTS.map(m => {
+        const p = resolvePalette(m);
+        const svgMain = m.render(p, currentMood, 146);
+        const svgMini = m.render(p, currentMood, 36);
+
+        return `
+          <article class="mascot-card">
+            <div class="card-top">
+              <h3 class="mascot-name">${m.name}</h3>
+              <span class="topic-badge" style="background:${p.light}; color:${p.dark};">${m.topic}</span>
+            </div>
+            <div class="stage">
+              ${svgMain}
+              <div class="size-preview" title="36px Icon Scale Preview">
+                ${svgMini}
+              </div>
+            </div>
+            <p class="mascot-desc">${m.desc}</p>
+            <div class="card-actions">
+              <button class="btn btn-primary" onclick="copyMascotSVG('${m.id}')">Copy SVG</button>
+              <button class="btn btn-outline" onclick="downloadMascotSVG('${m.id}')">Download .svg</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setMood(mood) {
+      currentMood = mood;
+      renderAll();
+    }
+
+    function setTheme(theme) {
+      currentTheme = theme;
+      renderAll();
+    }
+
+    function copyMascotSVG(id) {
+      const m = MASCOTS.find(x => x.id === id);
+      if (!m) return;
+      const svg = m.render(resolvePalette(m), currentMood, 120);
+      navigator.clipboard.writeText(svg).then(() => {
+        showToast(`Copied ${m.name} (${currentMood}) SVG!`);
+      }).catch(() => {
+        showToast('Clipboard blocked — try Download .svg instead.');
+      });
+    }
+
+    function downloadMascotSVG(id) {
+      const m = MASCOTS.find(x => x.id === id);
+      if (!m) return;
+      const svg = m.render(resolvePalette(m), currentMood, 240);
+      const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${m.id}-${currentMood}.svg`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${m.id}-${currentMood}.svg!`);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
