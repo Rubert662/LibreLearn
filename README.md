@@ -2,9 +2,9 @@
 
 **Free, open-source, tactile learning paths for literally anything** — languages, targeted muscle training, coding, cooking, music, and hands-on skills. Built as a fast Website, PWA, and Tauri v2 Desktop App with **zero hearts, zero ads, and a 12-UI dynamic JSON engine**.
 
-- **Live Website (GitHub Pages):** https://tikeape.github.io/LibreLearn/
-- **Desktop App Downloads (Windows / macOS / Linux):** https://github.com/Tikeape/LibreLearn/releases
-- **Community Courses Hub:** https://github.com/Tikeape/LibreLearn-Courses
+- **Live Website (GitHub Pages):** https://rubert662.github.io/LibreLearn/
+- **Desktop App Downloads (Windows / macOS / Linux):** https://github.com/Rubert662/LibreLearn/releases
+- **Community Courses Hub:** https://github.com/Rubert662/LibreLearn-Courses
 - **MCP Authoring Guide:** [MCP_GUIDE.md](MCP_GUIDE.md)
 
 ---
@@ -69,5 +69,5 @@ Connect **Antigravity**, **Claude Code**, **OpenAI Codex**, **OpenCode**, or **C
 ## Sharing Community Courses
 
 Anyone (including non-techies!) can share `.librelearn.json` packs safely without a backend server:
-1. Export any course from LibreLearn (**Courses → Expand → Export `.librelearn.json`**), or upload a file to [LibreLearn-Courses](https://github.com/Tikeape/LibreLearn-Courses).
+1. Export any course from LibreLearn (**Courses → Expand → Export `.librelearn.json`**), or upload a file to [LibreLearn-Courses](https://github.com/Rubert662/LibreLearn-Courses).
 2. In LibreLearn, click **Courses → 🌐 Community Hub** or **📁 Import JSON** to validate and install in 1 click.

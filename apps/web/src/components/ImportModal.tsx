@@ -131,7 +131,7 @@ export const ImportModal: React.FC<ImportModalProps> = ({ onClose, onInstallCour
               type="url"
               className="search-input"
               style={{ paddingLeft: 14, paddingRight: 14, fontSize: 14 }}
-              placeholder="https://tikeape.github.io/LibreLearn-Courses/courses/..."
+              placeholder="https://rubert662.github.io/LibreLearn-Courses/courses/..."
               value={urlInput}
               onChange={(e) => setUrlInput(e.target.value)}
             />

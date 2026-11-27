@@ -10,7 +10,7 @@ export interface LoadedCourse extends OpenLearnCourse {
   isCommunity?: boolean;
 }
 
-export const COMMUNITY_HUB_BASE = 'https://tikeape.github.io/LibreLearn-Courses';
+export const COMMUNITY_HUB_BASE = 'https://rubert662.github.io/LibreLearn-Courses';
 
 function resolveCourseUrl(relative: string): string {
   const base = import.meta.env.BASE_URL || '/';
