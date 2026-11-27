@@ -71,3 +71,9 @@ Connect **Antigravity**, **Claude Code**, **OpenAI Codex**, **OpenCode**, or **C
 Anyone (including non-techies!) can share `.librelearn.json` packs safely without a backend server:
 1. Export any course from LibreLearn (**Courses → Expand → Export `.librelearn.json`**), or upload a file to [LibreLearn-Courses](https://github.com/Rubert662/LibreLearn-Courses).
 2. In LibreLearn, click **Courses → 🌐 Community Hub** or **📁 Import JSON** to validate and install in 1 click.
+
+## Current Roadmap
+
+1. Fix some weird parts of the UI and desloppify some other parts.
+2. Add support for more kinds of questions and learning topics.
+3. Polish out the bugs
